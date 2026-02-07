@@ -1,0 +1,53 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gps-gold: #C2A769;
+    --gps-gold-light: #D4B87A;
+    --gps-gold-dark: #A0864B;
+    --gps-black: #111111;
+    --gps-black-rich: #0A0A0A;
+    --gps-white: #F5F5F5;
+    --gps-gray-dark: #1A1A1A;
+  }
+
+  body {
+    @apply bg-gps-black text-gps-white font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .btn-gold {
+    @apply bg-gps-gold text-black px-8 py-3 font-semibold transition-all hover:bg-gps-gold-light active:scale-95;
+  }
+  
+  .btn-outline-gold {
+    @apply border border-gps-gold text-gps-gold px-8 py-3 font-semibold transition-all hover:bg-gps-gold hover:text-black active:scale-95;
+  }
+
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+}
+
+@layer utilities {
+  /* Slow zoom animation for hero backgrounds */
+  @keyframes slow-zoom {
+    0% {
+      transform: scale(1);
+    }
+    100% {
+      transform: scale(1.1);
+    }
+  }
+  
+  .animate-slow-zoom {
+    animation: slow-zoom 20s ease-out forwards;
+  }
+}
